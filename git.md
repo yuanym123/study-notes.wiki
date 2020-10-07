@@ -27,3 +27,29 @@
 ### 4.删除文件
 命令：git rm file，从版本库中删除该文件，然后commit
 ## 四、远程仓库
+### 1.添加到远程
+命令：git push origin master，把本地master分支的最新修改推送至GitHub
+### 2.关联远程库
+命令：git remote add origin git@server-name:path/repo-name.git
+### 3.克隆远程库
+命令：git clone url
+## 五、分支管理
+### 1.创建分支
+命令：git branch branch_name | git checkout -b branch_name | git switch -c branch_name，后两个创建新分支并切换
+### 2.合并分支
+命令：git merge branch_name，合并指定分支到当前分支
+命令：git merge --no-ff -m "note" branch_name，通常，合并分支时，如果可能，Git会用Fast forward模式，但这种模式下，删除分支后，会丢掉分支信息。如果要强制禁用Fast forward模式，Git就会在merge时生成一个新的commit，这样，从分支历史上就可以看出分支信息。
+### 3.删除分支
+命令：git branch -d branch_name
+### 4.查看分支
+命令：git branch
+### 5.切换分支
+命令：git checkout branch_name | git switch branch_name
+### 6.分支冲突
+Git用<<<<<<<当前分支，=======，待合并分支>>>>>>>标记出不同分支的内容，手动合并
+### 7.stash命令
+命令：git stash，把当前工作现场“储藏”起来，等以后恢复现场后继续工作
+命令：git stash list，查看存储情况
+命令：git stash apply + git stash drop | git stash pop，恢复工作现场
+### 8.rebase
+命令：git rebase，把分叉的提交历史“整理”成一条直线，看上去更直观。缺点是本地的分叉提交已经被修改过了。
